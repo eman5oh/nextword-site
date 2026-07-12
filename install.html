@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install NextWord</title>
+  <meta name="description" content="Step-by-step install guide for the NextWord beta on macOS and Windows.">
+  <link rel="stylesheet" href="site.css">
+  <script src="releases.js" defer></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a class="wordmark" href="./">◇ NextWord</a>
+      <div class="nav-links">
+        <a href="./#features" class="hide-sm">Features</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="install.html">Install</a>
+        <a class="btn btn-nav" href="./#download">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="page-head">
+      <h1>Install the beta</h1>
+      <p class="muted">Five minutes, one download, and two permission grants. Honest note up front: the Mac beta isn't notarized with Apple yet, so macOS asks you to confirm the first launch — the steps below walk through it.</p>
+      <div class="platform-tabs" role="tablist" hidden>
+        <button role="tab" aria-selected="true" data-platform="mac">Mac</button>
+        <button role="tab" aria-selected="false" data-platform="win">Windows</button>
+      </div>
+    </header>
+
+    <section id="install-mac" data-platform-section="mac">
+      <h2 class="section-title" style="font-size:22px; margin-top:24px">macOS — Apple Silicon, macOS 14+</h2>
+      <ol class="steps">
+        <li><strong>Download and open the DMG</strong>
+          <p><a data-dl="mac" href="https://github.com/eman5oh/nextword-releases/releases">Download NextWord for Mac (<span data-dl-version>latest beta</span>)</a>, open it, and drag NextWord into Applications.</p></li>
+        <li><strong>First launch: tell Gatekeeper it's OK</strong>
+          <p>macOS shows “Apple could not verify…” because the beta isn't notarized yet. Open <em>System Settings → Privacy &amp; Security</em>, scroll down, and click <em>Open Anyway</em> next to the NextWord message. You only do this once — updates install themselves without re-asking.</p></li>
+        <li><strong>Grant Accessibility</strong>
+          <p>NextWord asks for <em>Accessibility</em> (System Settings → Privacy &amp; Security → Accessibility). This is how it places suggestions at your caret and types accepted words for you.</p></li>
+        <li><strong>Grant Input Monitoring</strong>
+          <p><em>System Settings → Privacy &amp; Security → Input Monitoring</em> — this is how it sees what you type so it can predict. Flip the NextWord toggle on.</p></li>
+        <li><strong>Type somewhere</strong>
+          <p>Look for ◇ in the menu bar, then type in any app. When a suggestion appears under your caret, press Tab.</p></li>
+      </ol>
+      <div class="callout">Both permissions stay on your machine: NextWord makes no network calls with what you type. <a href="privacy.html">The privacy page</a> explains exactly what each permission is used for.</div>
+
+      <div class="trouble">
+        <h2 class="section-title" style="font-size:22px; margin-top:36px">If something's off</h2>
+        <details>
+          <summary>Input Monitoring doesn't list NextWord</summary>
+          <p>On some fresh installs the toggle doesn't appear on its own. Click the <strong>+</strong> button under the list, pick <em>Applications → NextWord</em>, and its toggle appears. (Known beta rough edge — being fixed.)</p>
+        </details>
+        <details>
+          <summary>The menu bar shows ⏸ and suggestions stopped</summary>
+          <p>You're in a password field, or an app turned on macOS secure input. That's the system protecting keystrokes — every tool like NextWord goes quiet. It resumes when you leave the field; if it sticks, lock and unlock the screen.</p>
+        </details>
+        <details>
+          <summary>Suggestions stopped after a macOS update</summary>
+          <p>System updates occasionally reset privacy permissions. Re-check Accessibility and Input Monitoring in System Settings.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="install-win" data-platform-section="win" style="margin-top:32px">
+      <h2 class="section-title" style="font-size:22px; margin-top:24px">Windows — 10 or 11, 64-bit</h2>
+      <ol class="steps">
+        <li><strong>Download the installer</strong>
+          <p><a data-dl="win" href="https://github.com/eman5oh/nextword-releases/releases">Download NextWord for Windows (<span data-dl-version>latest beta</span>)</a>.</p></li>
+        <li><strong>Run it past SmartScreen</strong>
+          <p>Windows may show “Windows protected your PC” for a new beta app. Click <em>More info</em>, then <em>Run anyway</em>, and follow the installer.</p></li>
+        <li><strong>Type somewhere</strong>
+          <p>Find NextWord in the system tray, then type in any app. Press Tab to accept suggestions.</p></li>
+      </ol>
+      <div class="callout">Same privacy story on Windows: on-device models, no cloud calls with your text. <a href="privacy.html">Details here.</a></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>NextWord · beta software — expect rough edges, report them!</span>
+      <span><a href="privacy.html">Privacy</a> · <a href="./">Home</a> · <a href="https://github.com/eman5oh/nextword-releases/releases">All releases</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // Progressive enhancement: without JS both platform sections stack.
+    // With JS, tabs appear and default to the visitor's platform.
+    (function () {
+      const tabs = document.querySelector(".platform-tabs");
+      tabs.hidden = false;
+      const isMac = /Mac/i.test(navigator.platform) || /Mac OS/i.test(navigator.userAgent);
+      function select(platform) {
+        tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.platform === platform)));
+        document.querySelectorAll("[data-platform-section]").forEach((s) => { s.style.display = s.dataset.platformSection === platform ? "" : "none"; });
+      }
+      tabs.addEventListener("click", (e) => { const b = e.target.closest("button[data-platform]"); if (b) select(b.dataset.platform); });
+      select(isMac ? "mac" : "win");
+    })();
+  </script>
+</body>
+</html>

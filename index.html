@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NextWord — on-device autocomplete for Mac and Windows</title>
+  <meta name="description" content="NextWord suggests your next words in every app you type in. 100% on-device — nothing you type leaves your machine. For macOS and Windows.">
+  <link rel="stylesheet" href="site.css">
+  <script src="releases.js" defer></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a class="wordmark" href="./">◇ NextWord</a>
+      <div class="nav-links">
+        <a href="#features" class="hide-sm">Features</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="install.html">Install</a>
+        <a class="btn btn-nav" href="#download">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero container">
+      <span class="badge">● 100% on-device — no cloud</span>
+      <h1>The next word,<br>everywhere you type.</h1>
+      <p class="sub">On-device autocomplete for your whole Mac or PC. It suggests as you type, fixes typos, and polishes your writing — and nothing you type leaves your machine.</p>
+      <div class="buttons">
+        <a class="btn btn-primary" data-dl="mac" href="https://github.com/eman5oh/nextword-releases/releases">
+          Download for Mac <span class="ver" data-dl-version>latest beta</span>
+        </a>
+        <a class="btn btn-secondary" data-dl="win" href="https://github.com/eman5oh/nextword-releases/releases">
+          Download for Windows <span class="ver" data-dl-version>latest beta</span>
+        </a>
+      </div>
+      <p class="reqs">Free beta · macOS 14 or later on Apple Silicon (M-series) · Windows 10 or 11, 64-bit</p>
+
+      <div class="window">
+        <div class="titlebar">
+          <div class="lights"><span class="light r"></span><span class="light y"></span><span class="light g"></span></div>
+          <div class="win-title">New Message</div>
+        </div>
+        <div class="win-body">
+          <span class="hide-xs">Thanks for the notes — </span>let's regroup Thursday<span class="caret-anchor"><span class="caret"></span><span class="rail"><span class="bright">afternoon</span><span class="chip">⇥</span></span></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="section container everywhere">
+      <h2 class="section-title">One tool, every text box</h2>
+      <p class="muted">NextWord lives in your menu bar (Mac) or tray (Windows) and works wherever your cursor is — no per-app plugins.</p>
+      <div class="app-words">
+        <span>mail</span><span>browser</span><span>docs</span><span>chat</span><span>notes</span><span>code reviews</span><span>forms</span>
+      </div>
+    </section>
+
+    <section class="section container scenes" id="features">
+      <div class="scene">
+        <h3>Inline suggestions, in any app</h3>
+        <p>A next word appears just below your caret. Press Tab to accept it — one word at a time from longer suggestions.</p>
+        <div class="window">
+          <div class="titlebar">
+            <div class="lights"><span class="light r"></span><span class="light y"></span><span class="light g"></span></div>
+            <div class="win-title">New Message</div>
+          </div>
+          <div class="win-body">
+            <span class="hide-xs">Thanks for the notes — </span>let's regroup Thursday<span class="caret-anchor"><span class="caret"></span><span class="rail"><span class="bright">afternoon</span><span class="chip">⇥</span></span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scene">
+        <h3>Finishes the word you started</h3>
+        <p>Type a few letters and the rest appears ghosted below — dimmed is what you typed, bright is what Tab inserts. Your own text is never redrawn.</p>
+        <div class="window">
+          <div class="titlebar">
+            <div class="lights"><span class="light r"></span><span class="light y"></span><span class="light g"></span></div>
+            <div class="win-title">Notes</div>
+          </div>
+          <div class="win-body">
+            The results so far look unbe<span class="caret-anchor"><span class="caret"></span><span class="rail" style="left:-3.2em"><span class="dim">unbe</span><span class="bright">lievable</span><span class="chip">⇥</span></span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scene">
+        <h3>Fixes typos as you go</h3>
+        <p>Corrections apply silently and flash what changed — dimmed, with no Tab prompt, so it's clearly not asking you to do anything.</p>
+        <div class="window">
+          <div class="titlebar">
+            <div class="lights"><span class="light r"></span><span class="light y"></span><span class="light g"></span></div>
+            <div class="win-title">Messages</div>
+          </div>
+          <div class="win-body">
+            Sounds good, I'll send it over the<span class="caret-anchor"><span class="caret"></span><span class="rail flash" style="left:-2.4em">teh → the</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <h2 class="section-title">Fast, then smart</h2>
+      <p class="muted">Two engines, one suggestion strip.</p>
+      <div class="tiers">
+        <div class="tier">
+          <h3>Instant</h3>
+          <p>A local predictor answers the moment you pause — it learns the words and phrases you actually use.</p>
+        </div>
+        <div class="tier">
+          <h3>Then smarter</h3>
+          <p>A larger on-device model reads the sentence and upgrades the suggestion in place a beat later. Still on your machine.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <h2 class="section-title">Private by architecture</h2>
+      <ul class="privacy-bullets">
+        <li>The models run on your machine. No cloud inference, no account, no telemetry of what you type.</li>
+        <li>Context the app reads to suggest better lives in memory only — never logged, never written to disk, cleared when you switch apps.</li>
+        <li>The only thing stored is your personal vocabulary — on your disk, yours to delete.</li>
+      </ul>
+      <p style="margin-top:18px"><a href="privacy.html">How that works, in plain language →</a></p>
+    </section>
+
+    <section class="section container">
+      <h2 class="section-title">Also in the box</h2>
+      <div class="grid">
+        <div class="cell"><h3>Autocorrect</h3><p>Typos and capitalization fixed as you type. Tunable confidence, on by default, easy to switch off.</p></div>
+        <div class="cell"><h3>Grammar suggestions</h3><p>Catches slips a spell-checker can't, right in the same strip.</p></div>
+        <div class="cell"><h3>Text Polish</h3><p>Select text anywhere, press ⌃⌥T (Mac) or Ctrl+Alt+J (Windows), and get a rewrite in your chosen tone — you approve before it replaces anything.</p></div>
+        <div class="cell"><h3>Learns your voice</h3><p>Your names, jargon, and phrasing become suggestions. Stored locally, never uploaded.</p></div>
+        <div class="cell"><h3>Silent where you want it</h3><p>Exclude any app, or pause everything with a hotkey.</p></div>
+        <div class="cell"><h3>Updates itself</h3><p>Install once; the beta keeps itself current automatically.</p></div>
+      </div>
+    </section>
+
+    <section class="section container" id="download" style="text-align:center">
+      <h2 class="section-title">Try the beta</h2>
+      <p class="muted">Both platforms are in open beta and update themselves once installed.</p>
+      <div class="hero buttons" style="padding:0; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin:22px 0 10px">
+        <a class="btn btn-primary" data-dl="mac" href="https://github.com/eman5oh/nextword-releases/releases">
+          Download for Mac <span class="ver" data-dl-version>latest beta</span>
+        </a>
+        <a class="btn btn-secondary" data-dl="win" href="https://github.com/eman5oh/nextword-releases/releases">
+          Download for Windows <span class="ver" data-dl-version>latest beta</span>
+        </a>
+      </div>
+      <p class="reqs muted" style="font-size:13px">macOS 14 or later on Apple Silicon (M-series) · Windows 10 or 11, 64-bit<br>First install on Mac takes three extra clicks — the <a href="install.html">install guide</a> walks you through.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>NextWord · beta software — expect rough edges, report them!</span>
+      <span><a href="privacy.html">Privacy</a> · <a href="install.html">Install guide</a> · <a href="https://github.com/eman5oh/nextword-releases/releases">All releases</a></span>
+    </div>
+  </footer>
+</body>
+</html>

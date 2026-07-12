@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NextWord — Privacy</title>
+  <meta name="description" content="How NextWord keeps what you type on your machine: on-device models, memory-only context, no telemetry.">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a class="wordmark" href="./">◇ NextWord</a>
+      <div class="nav-links">
+        <a href="./#features" class="hide-sm">Features</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="install.html">Install</a>
+        <a class="btn btn-nav" href="./#download">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" style="max-width:760px">
+    <header class="page-head">
+      <span class="badge">● 100% on-device — no cloud</span>
+      <h1>A keyboard tool has to earn trust</h1>
+      <p class="muted">NextWord reads what you type — that's its job. Here is exactly what happens to that text, in plain language. Every claim below describes how the app is built, not a policy that could quietly change.</p>
+    </header>
+
+    <section class="section" style="border-top:none; padding-top:24px">
+      <h2 class="section-title" style="font-size:22px">Where suggestions come from</h2>
+      <p>Two engines, both running on your machine: a small instant predictor and a larger language model. There is no cloud inference, no account, no API key. Unplug your network and suggestions keep working.</p>
+
+      <h2 class="section-title" style="font-size:22px; margin-top:36px">What lives in memory only</h2>
+      <p>To suggest well, NextWord briefly considers context: the text around your cursor, a selection you asked it to polish, what kind of field you're in. All of that stays in RAM — it is never logged, never written to disk, never sent anywhere, and it's cleared when you switch apps. Apps you exclude are never read at all.</p>
+
+      <h2 class="section-title" style="font-size:22px; margin-top:36px">What is stored on your disk</h2>
+      <p>One thing: your personal vocabulary — words and phrases you actually type, kept locally so suggestions sound like you. It's a file on your machine. Delete it any time and NextWord relearns from scratch.</p>
+
+      <h2 class="section-title" style="font-size:22px; margin-top:36px">Why it needs those permissions</h2>
+      <p><strong>Input Monitoring</strong> lets NextWord see keystrokes so it can predict the next ones. <strong>Accessibility</strong> lets it find your caret, place the suggestion strip under it, and type accepted words for you. Neither is used for anything else: no screen recording, no keystroke logs, no network transmission of anything you type.</p>
+      <p>In password fields, the operating system itself blanket-silences input monitoring for every app — NextWord shows ⏸ and sees nothing.</p>
+
+      <h2 class="section-title" style="font-size:22px; margin-top:36px">The only network traffic</h2>
+      <p>Checking for app updates. The updater fetches a version manifest and, when there's a new build, the download itself. That request carries nothing about you or your typing.</p>
+
+      <div class="callout" style="margin-top:36px">Short version: your words stay yours. The app is architected so the private path is the only path.</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>NextWord · beta software — expect rough edges, report them!</span>
+      <span><a href="install.html">Install guide</a> · <a href="./">Home</a> · <a href="https://github.com/eman5oh/nextword-releases/releases">All releases</a></span>
+    </div>
+  </footer>
+</body>
+</html>
